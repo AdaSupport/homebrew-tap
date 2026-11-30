@@ -6,29 +6,29 @@
 class Adacli < Formula
   desc "Agent-native CLI for managing and improving Ada AI Agents"
   homepage "https://github.com/AdaSupport/homebrew-tap"
-  version "1.24.10"
+  version "1.24.11"
   # Proprietary — AdaCLI License Notice (© Ada Support Inc.), not an SPDX/open-source license.
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.24.10/adacli-darwin-arm64.tar.gz"
-      sha256 "4ba09ad45c60b9455bdd1226c5281d311fac6ba56816114587788e28504b80b0"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.24.11/adacli-darwin-arm64.tar.gz"
+      sha256 "dd3bea7a72962fd257b756d4e79b63a7da14a9f5618ea15ea01343123b2fdfbc"
     end
     on_intel do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.24.10/adacli-darwin-x64.tar.gz"
-      sha256 "e302e030400fb9f2ccac9ac3a3519b7003be15d7916f786faac316e0442d10e1"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.24.11/adacli-darwin-x64.tar.gz"
+      sha256 "9d8e39156b41087049681d3b3c8860f2a00e6e573edbca43d29b327c3b402847"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.24.10/adacli-linux-arm64.tar.gz"
-      sha256 "02a33f02272b30093670e0eb7ecded158ede78d5513b41af1619196ad768ba74"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.24.11/adacli-linux-arm64.tar.gz"
+      sha256 "87f97b9004e92517ea9b7596726b9df91493b78741ea3ae0fe4f85028b3987a6"
     end
     on_intel do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.24.10/adacli-linux-x64.tar.gz"
-      sha256 "392596d7d71e01c885436d07fdd48d206385eb455c5fe85e91fc387bede01321"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.24.11/adacli-linux-x64.tar.gz"
+      sha256 "8238d9487e954019cbf94c192688ed4d6c59f4008f7969799b690d6a9a27c820"
     end
   end
 
