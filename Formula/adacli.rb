@@ -6,29 +6,29 @@
 class Adacli < Formula
   desc "Agent-native CLI for managing and improving Ada AI Agents"
   homepage "https://github.com/AdaSupport/homebrew-tap"
-  version "1.46.3"
+  version "1.46.4"
   # Proprietary — AdaCLI License Notice (© Ada Support Inc.), not an SPDX/open-source license.
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.46.3/adacli-darwin-arm64.tar.gz"
-      sha256 "4a8e68f269b9f5f185052d2faf3dd8636ffdf1ea604b1414791957997f8a0f99"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.46.4/adacli-darwin-arm64.tar.gz"
+      sha256 "3a513287ed4b4a20694a931bbf17421b1da1f8dd90dfb9d329edb812b45044c3"
     end
     on_intel do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.46.3/adacli-darwin-x64.tar.gz"
-      sha256 "ed43bfd07bc4cfe0c3737f22061c42e6dd4f8c9faafb90c3a3b890be280b0ef2"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.46.4/adacli-darwin-x64.tar.gz"
+      sha256 "1814364eee57b14d9921fc5cc7b1b01a43854524df78ebdb7e4792a3f515b42e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.46.3/adacli-linux-arm64.tar.gz"
-      sha256 "a89bdfd5837f482e60ad5ba55d384fee95521780e1279ee379384ffed5df21a9"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.46.4/adacli-linux-arm64.tar.gz"
+      sha256 "436001b710bcc8f5f9b7733abe0a6dee53ed7e7fc16d700eb696b5cf94ce4ed7"
     end
     on_intel do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.46.3/adacli-linux-x64.tar.gz"
-      sha256 "782fc9d3a0493b46ebd988c408f9a178ff8d815c68bcaa82ce255b8396fdbe84"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.46.4/adacli-linux-x64.tar.gz"
+      sha256 "0c1a2b53572ab0954dfb0915e360a21e4b2bc1c47fdb1a29bc6d543120a19b4c"
     end
   end
 
