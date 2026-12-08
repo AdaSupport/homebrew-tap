@@ -115,8 +115,9 @@ adacli <instance> snapshot export -o config.tar.gz    # full config snapshot
 ## Improve the agent
 
 Use the improvement loop for every request to improve the AI agent or to fix what you found.
-Examples are a custom metric that the user names, unresolved conversations, low CSAT, a handoff
-reason, a behavior that the user describes, and conversation IDs. adacli serves the loop for the
+Examples are a custom metric that the user names, an alert that went off, unresolved
+conversations, low CSAT, a handoff reason, a behavior that the user describes, and conversation
+IDs. adacli serves the loop for the
 account and for the adacli version, so the loop is more current than any steps in a skill.
 
 1. Run `adacli <instance> loop --json`.
