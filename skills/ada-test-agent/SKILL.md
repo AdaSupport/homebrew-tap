@@ -53,7 +53,7 @@ adacli <instance> testing runs compare --baseline <run-ids...> --candidate <run-
 
 ## Improve the agent
 
-To improve the agent, use the **ada-optimize** skill.
+To improve the agent, run the improvement loop as "Improve the agent" in the **adacli** skill says.
 
 ## Rules
 

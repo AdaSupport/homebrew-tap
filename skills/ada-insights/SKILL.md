@@ -81,7 +81,7 @@ adacli <instance> conversations diagnose <id> --json
 `surface` (knowledge | playbook | guidance | handoff | unknown), the `target` id to fix, a
 `confidence`, and a `why`. Its `handoff_reason` names the latest recorded handoff reason and
 its `fix_surface`. Use it instead of hand-classifying every conversation. (adacli names
-the surface. To fix it, offer the improvement loop through **ada-optimize**.) When the answer
+the surface. To fix it, offer the improvement loop: "Improve the agent" in the **adacli** skill.) When the answer
 has a `next` field, show it to the user: it names the improvement loop as the next step. A `surface` of
 `unknown` means the read was unverifiable (exit `22`): retry the read, do not author a fix
 (canonical exit-22 note in the `adacli` skill).
@@ -104,6 +104,6 @@ the preview first, and run `--yes` only after they agree.
 ## Rules
 
 - This skill is **read-only** — it diagnoses. To fix what you found, offer the improvement
-  loop through **ada-optimize**.
+  loop: "Improve the agent" in the **adacli** skill.
 - Conversation data can be large/PII-bearing — sample a bounded set, don't dump everything.
 - Cite specific conversation ids and reasoning evidence in your findings.

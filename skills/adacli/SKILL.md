@@ -1,6 +1,6 @@
 ---
 name: adacli
-description: Drive the adacli CLI to manage an Ada AI Agent (knowledge, playbooks, guidance, conversations, analytics, config). Use whenever the user wants to inspect or change an Ada agent from the terminal, mentions adacli, an Ada instance/handle, or "my Ada agent".
+description: Drive the adacli CLI to manage an Ada AI Agent (knowledge, playbooks, guidance, conversations, analytics, config) and to improve it through the improvement loop (`adacli loop`). Use whenever the user wants to inspect, change or improve an Ada agent from the terminal, raise resolution, fix what the agent gets wrong, mentions adacli, an Ada instance/handle, or "my Ada agent".
 require-tools:
   - Bash
   - Read
@@ -112,11 +112,26 @@ adacli <instance> snapshot export -o config.tar.gz    # full config snapshot
   `~/.adacli/config`; writes will be refused with a clear error — don't fight it.
 - **Pipe to jq** for big lists: `adacli <instance> knowledge list --json | jq '.articles[].title'`.
 
+## Improve the agent
+
+Use the improvement loop for every request to improve the AI agent or to fix what you found.
+Examples are a custom metric that the user names, unresolved conversations, low CSAT, a handoff
+reason, a behavior that the user describes, and conversation IDs. adacli serves the loop for the
+account and for the adacli version, so the loop is more current than any steps in a skill.
+
+1. Run `adacli <instance> loop --json`.
+2. Act on the result:
+   - Exit `0` and `upgrade_required` false: follow its `markdown`. Its router picks the way in
+     that fits the request. The loop stages every fix on a change set and tests it. Run
+     `changesets promote --yes` or `changesets set-rollout` only after the user confirms in chat.
+   - Exit `0` and `upgrade_required` true, or exit `2` with an unknown `loop` command: this adacli
+     is too old for the loop. Tell the user to run `adacli upgrade`, then run step 1 again. Wait
+     for the upgrade.
+   - Exit `3`: ask the user to log in with `adacli <instance> login`, then run it again.
+   - Any other error: run it again once. If it fails again, report the error.
+
 ## Specialized workflows (separate skills)
 
-- **Improve the agent, or fix what you found** → **ada-optimize**. It runs
-  `adacli <instance> loop --json`, which stages the fix on a change set and tests it before the
-  user decides on a rollout. Follow its steps for every exit code of `loop --json`.
 - Find what the agent gets wrong (incl. `conversations diagnose`) → **ada-insights**
 - Knowledge base at scale → **ada-knowledge**
 - Author + run tests, compare runs → **ada-test-agent**
