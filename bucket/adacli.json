@@ -1,5 +1,5 @@
 {
-  "version": "1.51.2",
+  "version": "1.51.3",
   "description": "Agent-native CLI for managing and improving Ada AI Agents",
   "homepage": "https://github.com/AdaSupport/homebrew-tap",
   "license": {
@@ -7,8 +7,8 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.51.2/adacli-windows-x64.zip",
-      "hash": "bce56dcb235e5cf91380ac6dcb7e2d07b2816197f3e3c74860a75de33b845399"
+      "url": "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.51.3/adacli-windows-x64.zip",
+      "hash": "d4150020bd96df495a6a824a854d463ac239729fa45d319ad7352e2b7954e8fb"
     }
   },
   "bin": "adacli.exe",
