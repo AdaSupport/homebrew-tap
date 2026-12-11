@@ -45,6 +45,8 @@ Run `adacli <instance> testing cases create --help` and read the text of each op
 
 "[truncated]" in the draft marks values it dropped to stay within its size limit. It replaces a value that was too large, ends a list that lost entries, and appears as a key in an object that lost keys. Where the test case needs a dropped value, make one up of the same kind. Never rebuild it from `adacli <instance> conversations transcript`, and never copy the marker into the test case.
 
+"[redacted]" in a tool call's outputs or error marks a credential of a code tool that the draft hides. Where the test case needs that value, make one up of the same kind, and tell the user that you did. Never copy the marker into the test case.
+
 A tool call with empty inputs or outputs had its values withheld, for example by an identity check. Describe that system in `external_systems` from what the AI Agent did next, with made-up values, and tell the user that you did.
 
 A tool call can have an output that the agent did not see. The draft has no value for it. Infer the value from the next step the AI Agent took, and tell the user that you did.
