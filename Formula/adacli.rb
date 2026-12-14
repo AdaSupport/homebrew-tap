@@ -6,29 +6,29 @@
 class Adacli < Formula
   desc "Agent-native CLI for managing and improving Ada AI Agents"
   homepage "https://github.com/AdaSupport/homebrew-tap"
-  version "1.55.11"
+  version "1.56.0"
   # Proprietary — AdaCLI License Notice (© Ada Support Inc.), not an SPDX/open-source license.
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.55.11/adacli-darwin-arm64.tar.gz"
-      sha256 "ba57ddca90a611fade0c5f1889537fe70bb4c4a3f32c9afc1a5b956734bcb3db"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.56.0/adacli-darwin-arm64.tar.gz"
+      sha256 "2193265fb1089f9ff6c33d4dd21f0f8f15ad5476b4d9cafb2f41846d52ebe70a"
     end
     on_intel do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.55.11/adacli-darwin-x64.tar.gz"
-      sha256 "438990159eb4be7e0970973df1ae94755825b7ccca5b3c2a31100c069c944ac2"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.56.0/adacli-darwin-x64.tar.gz"
+      sha256 "508277673d53756e0b1874a8b930a5b578640eb27732c1e7e5abd85f04baf90f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.55.11/adacli-linux-arm64.tar.gz"
-      sha256 "fa47ff66fc32f64dec40864b4bf27d31d26163ebdcda4054bd94376a35d4dabe"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.56.0/adacli-linux-arm64.tar.gz"
+      sha256 "eca3688b6fe79f1f5206da5550d4334ea8647adacef45a63a411525fabb27b13"
     end
     on_intel do
-      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.55.11/adacli-linux-x64.tar.gz"
-      sha256 "79073ddb4bd6cd97e17dca6f999b9fafaec927e24d94c1174aba64ca71243384"
+      url "https://github.com/AdaSupport/homebrew-tap/releases/download/adacli-v1.56.0/adacli-linux-x64.tar.gz"
+      sha256 "6068da2344b454a3fb0a09588e881da3d315d419434762d5ec729c9fa55217ca"
     end
   end
 
