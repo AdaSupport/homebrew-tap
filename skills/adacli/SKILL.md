@@ -58,6 +58,7 @@ adacli <instance> knowledge list --json               # knowledge base
 adacli <instance> playbooks list --json               # playbooks
 adacli <instance> guidance list --json                # custom instructions
 adacli <instance> conversations search --all --limit 500 --json  # find conversations (see --all note below)
+adacli <instance> conversations export --sample 1000 --transcripts --json -o sample.json  # read a random set (see --sample note below)
 adacli <instance> analytics summary --json            # ClickHouse volume, resolution, and CSAT
 adacli <instance> snapshot export -o config.tar.gz    # full config snapshot
 ```
@@ -89,12 +90,20 @@ adacli <instance> snapshot export -o config.tar.gz    # full config snapshot
   - **`analytics summary`, `analytics topics` and `conversations handoff-reasons` are NOT degraded-read-guarded.** The
     ClickHouse backend returns the same zeroed payload for a real quiet window and for its
     own read failure, so a zero from them is not verified — corroborate it before acting.
+- **Read many conversations with `conversations export --sample <n> --transcripts --json`**
+  (canonical `--sample` note). It picks up to n, at most 5,000, at random from all the matches,
+  with the filters of `search` apart from `--chatter-id` and a `--filter` of type `CHATTERID` or `ANSWER`, and reads 500 transcripts in each request.
+  `total` is the number of matches and `sampled` the rows exported; `capped` is `true` when
+  `sampled` is less than `total`. A failed `--sample` request writes nothing and exits with the
+  error code, never `20`. `--sample` refuses `--limit`, `--reasoning` and `--concurrency`. A
+  transcript from `export` has no variables, AI actions or call recording; read one conversation
+  with `conversations transcript <id>` or `log <id>` for those.
 - **The JSON `total` of `conversations search`, `recent` and `export` is the full match count**
   (canonical total note). It is the full count in every mode, also on a capped walk. Read the
   rows returned from `conversations.length`. If the count read fails, `total` is `null` and a
   stderr note says so.
-- **Paginate `conversations search` with `--all`; `conversations export` always walks the
-  window — bound it with `--limit <n>`** (canonical `--all` note). `export` registers no
+- **Paginate `conversations search` with `--all`; `conversations export` walks the
+  window — bound it with `--limit <n>`, or take a random set with `--sample`** (canonical `--all` note). `export` registers no
   `--all` flag. A bare `search` returns only the first page (30 rows). The JSON `total` of
   `search` and `export` follows the canonical total note. `--all` auto-paginates the whole window; pair it with `--limit <n>` to bound the walk (see Exit-code semantics above
   for how a cap vs a partial walk is reported). List commands (`knowledge list`, etc.) page with
